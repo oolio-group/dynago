@@ -132,7 +132,7 @@ func TestEncodeDecode(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			t.Logf(enc)
+			t.Log(enc)
 
 			dec, err := pagination.Decode[TestKey](enc)
 			if err != nil {
