@@ -149,3 +149,23 @@ func TestEncodeDecode(t *testing.T) {
 		})
 	}
 }
+
+// A cursor decoded with an interface key type must keep its attributes.
+// Decode marshals a pointer to the decoded key, and attributevalue v1.21.12
+// and later encode a pointer to an interface value as an empty map.
+func TestDecodeInterfaceKey(t *testing.T) {
+	// {"pk":"some#value","sk":"another_value"}
+	const cursor = "eyJwayI6InNvbWUjdmFsdWUiLCJzayI6ImFub3RoZXJfdmFsdWUifQo="
+	expected := map[string]dynago.Attribute{
+		"pk": dynago.StringValue("some#value"),
+		"sk": dynago.StringValue("another_value"),
+	}
+
+	got, err := pagination.Decode[any](cursor)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(got, expected) {
+		t.Errorf("expected %v got %v", expected, got)
+	}
+}

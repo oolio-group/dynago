@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
+	"github.com/oolio-group/dynago/internal/avmarshal"
 )
 
 const ChunkSize = 25
@@ -30,7 +30,7 @@ func (t *Client) BatchPutItems(ctx context.Context, inputs []BatchPutItemsInput)
 	table := t.TableName
 
 	for _, input := range inputs {
-		item, err := attributevalue.MarshalMap(input.Item)
+		item, err := avmarshal.MarshalMap(input.Item)
 		if err != nil {
 			return fmt.Errorf("failed to marshall item; %s", err)
 		}

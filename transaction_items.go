@@ -4,9 +4,9 @@ import (
 	"context"
 	"log"
 
-	"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
+	"github.com/oolio-group/dynago/internal/avmarshal"
 )
 
 func (t *Client) WithDeleteItem(pk string, sk string) types.TransactWriteItem {
@@ -23,7 +23,7 @@ func (t *Client) WithDeleteItem(pk string, sk string) types.TransactWriteItem {
 }
 
 func (t *Client) WithPutItem(pk string, sk string, item interface{}) types.TransactWriteItem {
-	av, err := attributevalue.MarshalMap(item)
+	av, err := avmarshal.MarshalMap(item)
 	if err != nil {
 		log.Println("Failed to Marshal item" + err.Error())
 		return types.TransactWriteItem{}

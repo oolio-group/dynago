@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
+	"github.com/oolio-group/dynago/internal/avmarshal"
 )
 
 type PutOption func(*dynamodb.PutItemInput) error
@@ -42,7 +42,7 @@ func WithOptimisticLock(key string, currentVersion uint) PutOption {
  * @return true if the record was put, false otherwise
 */
 func (t *Client) PutItem(ctx context.Context, pk, sk Attribute, item interface{}, opts ...PutOption) error {
-	av, err := attributevalue.MarshalMap(item)
+	av, err := avmarshal.MarshalMap(item)
 	if err != nil {
 		log.Println("Failed to Marshal item" + err.Error())
 		return err
@@ -85,7 +85,7 @@ type TransactPutItemsInput struct {
 func (t *Client) TransactPutItems(ctx context.Context, inputs []*TransactPutItemsInput) error {
 	requests := make([]types.TransactWriteItem, len(inputs))
 	for idx, in := range inputs {
-		item, err := attributevalue.MarshalMap(in.Item)
+		item, err := avmarshal.MarshalMap(in.Item)
 		if err != nil {
 			return fmt.Errorf("failed to marshall item; %s", err)
 		}

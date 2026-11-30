@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"github.com/oolio-group/dynago"
+	"github.com/oolio-group/dynago/internal/avmarshal"
 	"strings"
 
 	"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
@@ -19,7 +20,7 @@ func Decode[Key any](encoded string) (map[string]dynago.Attribute, error) {
 	if err := decodeFromBase64(&dec, encoded); err != nil {
 		return nil, err
 	}
-	out, err := attributevalue.MarshalMap(&dec)
+	out, err := avmarshal.MarshalMap(&dec)
 	return out, err
 }
 
